@@ -1,8 +1,53 @@
 #include"inverted.h"
 
-int main()
+int main(int argc, char *argv[])
 {
-    print_menu();
+    printf("\n------------------------------------------\n");
+    printf(BLUE "ERROR LIST\n" RESET);
+    printf("-------------------------------------------\n");
+    int argc_count = validate_argc(argc);
+
+    if(argc_count == FAILURE)
+    {
+        return FAILURE;
+    }
+
+    fileNode_t *file_head = NULL;
+
+    for(int i = 1; i < argc; i++)
+    {
+        int result = validate_files(argv[i]);
+        int invalid = 0;
+
+        if(result == FAILURE)
+        {
+            printf(RED "THEREFORE, FILE NUMBER %d -> (%s) IS INVALID\n" RESET, i, argv[i]);
+            invalid = 1;
+        }
+
+        if(invalid)
+        {
+            continue;
+        }
+
+        int duplicate = check_duplicates(file_head, argv[i]);
+
+        if(duplicate == FAILURE)
+        {
+            printf(RED "FILE NUMBER %d -> (%s) IS DUPLICATE\n" RESET, i, argv[i]);
+        }
+        else
+        {
+            int insert = insert_last(&file_head, argv[i]);
+
+            if(insert == FAILURE)
+            {
+                printf(RED "INSERT LAST OPERATION FAILED\n" RESET);
+            }
+        }
+    }
+
+    print_menu(); // Function that prints the menu.
 
     int option;
 

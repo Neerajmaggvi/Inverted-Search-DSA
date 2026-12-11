@@ -39,3 +39,15 @@ typedef struct file_node
 
 // Function to print the menu
 void print_menu(void);
+
+// Function to check argc count
+int validate_argc(int argc);
+
+// Function to validate files 
+int validate_files(char files[]);
+
+// Function to add the file names into list.
+int insert_last(fileNode_t **head, char actual_file[]);
+
+// Function to check if the duplicates.
+int check_duplicates(fileNode_t *head, char *actual_file);
