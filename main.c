@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
             }
         }
     }
-    
+
     print_menu(); // Function that prints the menu.
 
     int option;
@@ -54,10 +54,18 @@ int main(int argc, char *argv[])
     printf("Enter you option here: ");
     scanf("%d", &option);
 
+    int size = 27;
+    hash_t arr[size];
+
     switch(option)
     {
         case 1: 
         // Create database
+        if(create_database(&file_head, arr, size) == FAILURE)
+        {
+            printf(RED "ERROR PLEASE TRY AGAIN!\n" RESET);
+            return FAILURE;
+        }
         break;
         case 2:
         // Display database

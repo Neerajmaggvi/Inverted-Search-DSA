@@ -77,4 +77,126 @@ int get_hash_index(char ch)
 
     return index;
 }
+
+// To search the word
+mainNode_t *search_word(hash_t arr[], char str[])
+{
+    char ch = tolower((unsigned char)*str);
+    int index = ch - 'a';
+
+    if(arr[index].link == NULL)
+    {
+        return NULL;
+    }
+
+    mainNode_t *Mtemp = arr[index].link;
+
+    while(Mtemp != NULL)
+    {
+        if(strcmp(str, Mtemp -> word) == 0)
+        {
+            return Mtemp;
+        }   
+
+        Mtemp = Mtemp -> link;
+    }
+
+    return NULL;
+}
+//------------------------------------------------------------------------------------------
+
+//--------------------------------Create database function----------------------------------
+int create_database(fileNode_t **head, hash_t arr[], int size)
+{
+    fileNode_t *Ftemp = *head;
+
+    initialize_hash_table(arr, 27);
+
+    while(Ftemp != NULL)
+    {
+        FILE *fp = fopen(Ftemp -> file_name, "r");
+
+        if(fp == NULL)
+        {
+            return FAILURE;
+        }
+
+        char word[30];
+        while(fscanf(fp, "%s", word) == 1)
+        {
+            char ch = tolower((unsigned char)*word);
+            int index = get_hash_index(ch); 
+
+            if(arr[index].link == NULL)
+            {
+                if(insert_main_node(&arr[index].link, word)== FAILURE)
+                {
+                    fclose(fp);
+                    return FAILURE;
+                }
+                if(insert_sub_node(&arr[index].link -> sublink, Ftemp -> file_name) == FAILURE)
+                {
+                    fclose(fp);
+                    return FAILURE;
+                }
+                continue;
+            }
+
+            mainNode_t *found = search_word(arr, word);
+
+            if(found)
+            {
+                // word present 
+                subNode_t *stemp = found -> sublink;
+
+                while(stemp != NULL)
+                {
+                    if(strcmp(Ftemp -> file_name, stemp -> file_name) == 0)
+                    {
+                        (stemp -> word_count)++;
+                        break;
+                    }
+
+                    stemp = stemp -> link;
+                }
+
+                if(stemp == NULL)
+                {
+                    if(insert_sub_node(&found->sublink, Ftemp -> file_name) == FAILURE)
+                    {
+                        fclose(fp);
+                        return FAILURE;
+                    }
+                }
+            }
+            else
+            {
+                // word not present
+                if(insert_main_node(&arr[index].link, word) == FAILURE)
+                {
+                    fclose(fp);
+                    return FAILURE;
+                }
+
+                mainNode_t *temp = arr[index].link;
+
+                while(temp->link != NULL)
+                {
+                    temp = temp->link;
+                }
+
+                if(insert_sub_node(&temp->sublink, Ftemp->file_name) == FAILURE)
+                {
+                    fclose(fp);
+                    return FAILURE;
+                }
+            }
+        }
+
+        fclose(fp);
+        Ftemp = Ftemp -> link;
+    }    
+
+    return SUCCESS;
+}
 //------------------------------------------------------------------------------------------

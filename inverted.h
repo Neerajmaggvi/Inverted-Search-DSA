@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<string.h>
 #include<stdlib.h>
+#include<ctype.h>
 #include"color.h"
 
 #define SUCCESS 0
@@ -54,3 +55,12 @@ int check_duplicates(fileNode_t *head, char *actual_file);
 
 // Function to print the list
 void print_list(fileNode_t *head);
+
+//----------------create database functions-----------------
+int initialize_hash_table(hash_t *arr, int size);
+int insert_main_node(mainNode_t **head, char word[]);
+int insert_sub_node(subNode_t **head, char fileName[]);
+int get_hash_index(char ch);
+mainNode_t *search_word(hash_t arr[], char str[]);
+int create_database(fileNode_t **head, hash_t arr[], int size);
+//-----------------------------------------------------------
