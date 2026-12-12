@@ -110,8 +110,6 @@ int create_database(fileNode_t **head, hash_t arr[], int size)
 {
     fileNode_t *Ftemp = *head;
 
-    initialize_hash_table(arr, 27);
-
     while(Ftemp != NULL)
     {
         FILE *fp = fopen(Ftemp -> file_name, "r");
@@ -167,6 +165,7 @@ int create_database(fileNode_t **head, hash_t arr[], int size)
                         fclose(fp);
                         return FAILURE;
                     }
+                    (found->file_count)++;
                 }
             }
             else

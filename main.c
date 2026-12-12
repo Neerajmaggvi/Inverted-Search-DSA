@@ -47,44 +47,56 @@ int main(int argc, char *argv[])
         }
     }
 
-    print_menu(); // Function that prints the menu.
+    // print_menu(); // Function that prints the menu.
 
     int option;
-
-    printf("Enter you option here: ");
-    scanf("%d", &option);
+    // printf("Enter you option here: ");
+    // scanf("%d", &option);
 
     int size = 27;
     hash_t arr[size];
 
-    switch(option)
+    initialize_hash_table(arr, 27);
+
+    while(1)
     {
-        case 1: 
-        // Create database
-        if(create_database(&file_head, arr, size) == FAILURE)
+        print_menu(); // Function that prints the menu.
+
+        printf("Enter you option here: ");
+        scanf("%d", &option);
+
+        switch(option)
         {
-            printf(RED "ERROR PLEASE TRY AGAIN!\n" RESET);
-            return FAILURE;
+            case 1: 
+            // Create database
+            if(create_database(&file_head, arr, size) == FAILURE)
+            {
+                printf(RED "ERROR PLEASE TRY AGAIN!\n" RESET);
+                return FAILURE;
+            }
+            printf(GREEN "DATA BASE CREATED SUCCESSFULLY!\n" RESET);
+            break;
+            case 2:
+            // Display database
+            display_database(file_head, arr, size);
+            break;
+            case 3:
+            // Search database
+            break;
+            case 4:
+            // Update database
+            break;
+            case 5:
+            // Save database
+            break;
+            case 6:
+            // Just to exit the switch
+            return 0;
+            break;
+            default:
+            printf(RED "INVALID INPUT\n" RESET);
+            return 0;
         }
-        break;
-        case 2:
-        // Display database
-        break;
-        case 3:
-        // Search database
-        break;
-        case 4:
-        // Update database
-        break;
-        case 5:
-        // Save database
-        break;
-        case 6:
-        // Just to exit the switch
-        break;
-        default:
-        printf(RED "INVALID INPUT TRY AGAIN\n" RESET);
     }
 
-    return 0;
 }

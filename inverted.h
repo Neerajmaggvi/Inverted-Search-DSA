@@ -64,3 +64,5 @@ int get_hash_index(char ch);
 mainNode_t *search_word(hash_t arr[], char str[]);
 int create_database(fileNode_t **head, hash_t arr[], int size);
 //-----------------------------------------------------------
+
+void display_database(fileNode_t *head, hash_t arr[], int size);
