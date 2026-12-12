@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
             }
         }
     }
-
+    
     print_menu(); // Function that prints the menu.
 
     int option;

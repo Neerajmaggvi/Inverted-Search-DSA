@@ -61,3 +61,13 @@ int check_duplicates(fileNode_t *head, char actual_file[]) // Check dupliactes a
         return SUCCESS;
     }
 }
+
+// Print list
+void print_list(fileNode_t *head)
+{
+    while(head != NULL)
+    {
+        printf("%s ", head -> file_name);
+        head = head -> link;
+    }
+}

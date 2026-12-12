@@ -51,3 +51,6 @@ int insert_last(fileNode_t **head, char actual_file[]);
 
 // Function to check if the duplicates.
 int check_duplicates(fileNode_t *head, char *actual_file);
+
+// Function to print the list
+void print_list(fileNode_t *head);
