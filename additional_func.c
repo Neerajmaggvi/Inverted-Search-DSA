@@ -1,6 +1,7 @@
 #include"inverted.h"
 
-void print_menu(void) // Prints the menu
+// Prints the menu
+void print_menu(void)
 {
     printf(BLUE "\n--------------------------------\n" RESET);
     printf(BLUE "FUNCTIONALITIES INCLUDED: \n" RESET);
@@ -13,7 +14,8 @@ void print_menu(void) // Prints the menu
     printf("[6]. EXIT \n");
 }
 
-int insert_last(fileNode_t **head, char actual_file[]) // Insert last function single linked list
+ // Insert last function to insert files in single linked list
+int insert_last(fileNode_t **head, char actual_file[])
 {
     fileNode_t *new = malloc(sizeof(fileNode_t));
 
@@ -42,7 +44,8 @@ int insert_last(fileNode_t **head, char actual_file[]) // Insert last function s
     return SUCCESS;
 }
 
-int check_duplicates(fileNode_t *head, char actual_file[]) // Check dupliactes are present in the list or not
+// Check dupliactes are present in the list or not
+int check_duplicates(fileNode_t *head, char actual_file[]) 
 {
     while(head != NULL)
     {
