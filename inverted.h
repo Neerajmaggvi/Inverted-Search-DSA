@@ -70,3 +70,6 @@ void display_database(fileNode_t *head, hash_t arr[], int size);
 
 //----------------------search word in database---------------
 void serach_word_print(hash_t arr[], char str[]);
+
+//----------------------save data into file-------------------
+void save_data(hash_t arr[], char fileName[]);

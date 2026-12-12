@@ -47,11 +47,7 @@ int main(int argc, char *argv[])
         }
     }
 
-    // print_menu(); // Function that prints the menu.
-
     int option;
-    // printf("Enter you option here: ");
-    // scanf("%d", &option);
 
     int size = 27;
     hash_t arr[size];
@@ -65,10 +61,11 @@ int main(int argc, char *argv[])
         printf("Enter you option here: ");
         scanf("%d", &option);
         char str[30];
+        char save_db[30];
 
         switch(option)
         {
-            case 1: 
+            case 1: //-------------------1----------------------------------
             // Create database
             if(create_database(&file_head, arr, size) == FAILURE)
             {
@@ -77,21 +74,24 @@ int main(int argc, char *argv[])
             }
             printf(GREEN "DATA BASE CREATED SUCCESSFULLY!\n" RESET);
             break;
-            case 2:
+            case 2: //------------------------2---------------------------
             // Display database
             display_database(file_head, arr, size);
             break;
-            case 3:
+            case 3://-------------------------3--------------------------
             // Search database
             printf("ENTER A WORD YOU WANNA SEARCH IN DATABASE: ");
             scanf("%s", str);
             serach_word_print(arr, str);
             break;
-            case 4:
+            case 4://-----------------------4------------------------------
             // Update database
             break;
-            case 5:
+            case 5://------------------------5---------------------------
             // Save database
+            printf("ENTER THE FILE NAME TO STORE DATABASE CONTENT: ");
+            scanf("%s", save_db);
+            save_data(arr, save_db);
             break;
             case 6:
             // Just to exit the switch
