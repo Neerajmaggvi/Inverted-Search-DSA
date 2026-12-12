@@ -65,4 +65,8 @@ mainNode_t *search_word(hash_t arr[], char str[]);
 int create_database(fileNode_t **head, hash_t arr[], int size);
 //-----------------------------------------------------------
 
+//--------------------Display database-------------------------
 void display_database(fileNode_t *head, hash_t arr[], int size);
+
+//----------------------search word in database---------------
+void serach_word_print(hash_t arr[], char str[]);

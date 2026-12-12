@@ -64,6 +64,7 @@ int main(int argc, char *argv[])
 
         printf("Enter you option here: ");
         scanf("%d", &option);
+        char str[30];
 
         switch(option)
         {
@@ -82,6 +83,9 @@ int main(int argc, char *argv[])
             break;
             case 3:
             // Search database
+            printf("ENTER A WORD YOU WANNA SEARCH IN DATABASE: ");
+            scanf("%s", str);
+            serach_word_print(arr, str);
             break;
             case 4:
             // Update database
