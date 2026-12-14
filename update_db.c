@@ -48,12 +48,12 @@ int update_db(char data_base_file[], hash_t arr[])
 
             strcpy(main -> word, word);
             main -> file_count = file_count;
+            main -> sublink = NULL;
             main -> link = NULL;
 
             if(arr[index].link == NULL)
             {
                 arr[index].link = main;
-                main -> sublink = NULL;
             }
             else
             {
@@ -108,9 +108,11 @@ int update_db(char data_base_file[], hash_t arr[])
         } 
         else
         {
+            fclose(fp);
             return FAILURE;
         }
     }
 
+    fclose(fp);
     return SUCCESS;
 }
