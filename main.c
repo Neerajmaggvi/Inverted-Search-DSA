@@ -56,6 +56,8 @@ int main(int argc, char *argv[])
     initialize_hash_table(arr, 27);
 
     char data_base_file[30];
+    int update = 0;
+    int create = 0;
 
     while(1)
     {
@@ -68,14 +70,27 @@ int main(int argc, char *argv[])
 
         switch(option)
         {
-            case 1: //-------------------1----------------------------------
-            // Create database
-            if(create_database(&file_head, arr, size) == FAILURE)
+            case 1:
+            if(create == 0)
             {
-                printf(RED "ERROR PLEASE TRY AGAIN!\n" RESET);
-                return FAILURE;
+                if(update == 1)
+                {
+                    compare_lists(&update_file_head, &file_head);
+                }
+
+                if(create_database(&file_head, arr, size) == FAILURE)
+                {
+                    printf(RED "ERROR PLEASE TRY AGAIN!\n" RESET);
+                    return FAILURE;
+                }
+
+                printf(GREEN "DATABASE CREATED SUCCESSFULLY!\n" RESET);
+                create = 1;
             }
-            printf(GREEN "DATA BASE CREATED SUCCESSFULLY!\n" RESET);
+            else
+            {
+                printf(RED "CREATE OPTION DISABLED\n" RESET);
+            }
             break;
             case 2: //------------------------2---------------------------
             // Display database
@@ -89,11 +104,19 @@ int main(int argc, char *argv[])
             break;
             case 4://-----------------------4------------------------------
             // Update database
-            printf("ENTER THE DATABASE FILE NAME: ");
-            scanf("%s", data_base_file);
-            if(update_db(data_base_file, arr, &update_file_head) == FAILURE)
+            if(update == 0 && create == 0)
             {
-                return FAILURE;
+                printf("ENTER THE DATABASE FILE NAME: ");
+                scanf("%s", data_base_file);
+                if(update_db(data_base_file, arr, &update_file_head) == FAILURE)
+                {
+                    return FAILURE;
+                }
+                update = 1;
+            }
+            else
+            {
+                    printf(RED "UPDATE OPTION DISABLED..ERROR PLEASE TRY AGAIN!\n" RESET);
             }
             break;
             case 5://------------------------5---------------------------

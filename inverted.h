@@ -94,3 +94,6 @@ void compare_lists(update_file_t **head1, fileNode_t **head2);
 
 //--------------------------remove duplicates from update list-------------
 void remove_duplicates(update_file_t **head);
+
+//-----------------temp------------------------------------
+void print_update_list(update_file_t *head);

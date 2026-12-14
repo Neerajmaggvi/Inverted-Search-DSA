@@ -188,3 +188,20 @@ void remove_duplicates(update_file_t **head)
         temp = temp -> link;
     }
 }
+
+void print_update_list(update_file_t *head)
+{
+    if(head == NULL)
+    {
+        printf("Update list is empty.\n");
+        return;
+    }
+
+    while(head != NULL)
+    {
+        printf("%s -> ", head -> update_file_name);
+        head = head -> link;
+    }
+
+    printf("NULL\n");
+}

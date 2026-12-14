@@ -128,6 +128,7 @@ int update_db(char data_base_file[], hash_t arr[], update_file_t **update_file_h
     }
 
     fclose(fp); 
-    void remove_duplicates(update_file_head);
+    remove_duplicates(update_file_head);
+    // print_update_list(*update_file_head);
     return SUCCESS;
 }
