@@ -38,6 +38,12 @@ typedef struct file_node
     struct file_node *link;
 }fileNode_t;
 
+typedef struct update_file_node
+{
+    char update_file_name[30];
+    struct update_file_node *link;
+}update_file_t;
+
 // Function to print the menu
 void print_menu(void);
 
@@ -49,6 +55,9 @@ int validate_files(char files[]);
 
 // Function to add the file names into list.
 int insert_last(fileNode_t **head, char actual_file[]);
+
+// function for update function 
+int insert_last_update(update_file_t **head, char update_file_name[]);
 
 // Function to check if the duplicates.
 int check_duplicates(fileNode_t *head, char *actual_file);
@@ -74,4 +83,14 @@ void serach_word_print(hash_t arr[], char str[]);
 //----------------------save data into file-------------------
 void save_data(hash_t arr[], char fileName[]);
 
-int update_db(char data_base_file[], hash_t arr[]);
+//----------------------update database function---------------
+int update_db(char data_base_file[], hash_t arr[], update_file_t **update_file_head);
+
+//-----------------------delete node in list---------------------
+void delete_node(fileNode_t **head, char gfile_name[]);
+
+//-----------------------compare 2 list and remove dup-----------------
+void compare_lists(update_file_t **head1, fileNode_t **head2);
+
+//--------------------------remove duplicates from update list-------------
+void remove_duplicates(update_file_t **head);

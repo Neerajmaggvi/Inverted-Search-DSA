@@ -1,6 +1,6 @@
 #include"inverted.h"
 
-int update_db(char data_base_file[], hash_t arr[])
+int update_db(char data_base_file[], hash_t arr[], update_file_t **update_file_head)
 {
     FILE *fp = fopen(data_base_file, "r");
 
@@ -75,6 +75,20 @@ int update_db(char data_base_file[], hash_t arr[])
                     return FAILURE;
                 }
 
+                //--------------------------------------------------------------
+                update_file_t *new = malloc(sizeof(update_file_t));
+
+                if(new == NULL)
+                {
+                    return FAILURE;
+                }
+
+                if(insert_last_update(update_file_head, file_name) == FAILURE)
+                {
+                    return FAILURE;
+                }
+                //--------------------------------------------------------------
+
                 subNode_t *subnode = malloc(sizeof(subNode_t));
 
                 if(subnode == NULL)
@@ -113,6 +127,7 @@ int update_db(char data_base_file[], hash_t arr[])
         }
     }
 
-    fclose(fp);
+    fclose(fp); 
+    void remove_duplicates(update_file_head);
     return SUCCESS;
 }

@@ -13,6 +13,7 @@ int main(int argc, char *argv[])
     }
 
     fileNode_t *file_head = NULL;
+    update_file_t *update_file_head = NULL;
 
     for(int i = 1; i < argc; i++)
     {
@@ -90,7 +91,7 @@ int main(int argc, char *argv[])
             // Update database
             printf("ENTER THE DATABASE FILE NAME: ");
             scanf("%s", data_base_file);
-            if(update_db(data_base_file, arr) == FAILURE)
+            if(update_db(data_base_file, arr, &update_file_head) == FAILURE)
             {
                 return FAILURE;
             }
