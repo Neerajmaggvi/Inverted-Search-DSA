@@ -70,7 +70,7 @@ int main(int argc, char *argv[])
 
         switch(option)
         {
-            case 1:
+            case 1://-------------------------------1------------------------------
             if(create == 0)
             {
                 if(update == 1)

@@ -130,6 +130,7 @@ void delete_node(fileNode_t **head, char gfile_name[])
     return;
 }
 
+// Insert function for update files
 int insert_last_update(update_file_t **head, char update_file_name[])
 {
     update_file_t *new = malloc(sizeof(update_file_t));
@@ -159,6 +160,7 @@ int insert_last_update(update_file_t **head, char update_file_name[])
     return SUCCESS;
 }
 
+// support function to delete duplicates
 void remove_duplicates(update_file_t **head)
 {
     update_file_t *temp = *head;
@@ -189,6 +191,7 @@ void remove_duplicates(update_file_t **head)
     }
 }
 
+// support function
 void print_update_list(update_file_t *head)
 {
     if(head == NULL)
