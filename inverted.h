@@ -73,3 +73,5 @@ void serach_word_print(hash_t arr[], char str[]);
 
 //----------------------save data into file-------------------
 void save_data(hash_t arr[], char fileName[]);
+
+int update_db(char data_base_file[], hash_t arr[]);

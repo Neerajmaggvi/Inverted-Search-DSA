@@ -54,6 +54,8 @@ int main(int argc, char *argv[])
 
     initialize_hash_table(arr, 27);
 
+    char data_base_file[30];
+
     while(1)
     {
         print_menu(); // Function that prints the menu.
@@ -86,6 +88,12 @@ int main(int argc, char *argv[])
             break;
             case 4://-----------------------4------------------------------
             // Update database
+            printf("ENTER THE DATABASE FILE NAME: ");
+            scanf("%s", data_base_file);
+            if(update_db(data_base_file, arr) == FAILURE)
+            {
+                return FAILURE;
+            }
             break;
             case 5://------------------------5---------------------------
             // Save database
